@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>HENKKA INVESTS · Salkku</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%230e342e'/%3E%3Cpath d='M6 33 12 9h7l-6 24zm15-15h4l2-9h7l-6 24h-7l2-9h-8z' fill='%23c1f87c'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#yleiskuva" aria-label="Henkka Invests, etusivu"><svg viewBox="0 0 42 36" width="40" height="36" aria-hidden="true"><path fill="#123d36" d="M1 34 9 2h9l-8 32zM33 2h9l-8 32h-9l3-12H15l8-8h7z"/><path fill="#95cf45" d="m13 34 2.3-9h9L22 34z"/></svg>HENKKA <span>INVESTS</span></a>
+<nav><a class="on" href="#yleiskuva">Yleiskuva</a><a href="#omistukset">Omistukset</a><a href="#historia">Historia</a></nav>
+<div class="tools">
+<label class="datebtn"><i data-i="calendar"></i><span id="currentDate"></span><i data-i="down"></i><select id="date" aria-label="Valitse arvostuspäivä"></select></label>
+<button id="dataButton" class="iconbtn" aria-label="Päivitä tiedot" title="Päivitä tiedot"><i data-i="sync"></i></button>
+<button id="privacy" class="iconbtn" aria-label="Piilota summat" aria-pressed="false" title="Piilota summat"><i data-i="eye"></i></button>
+</div>
+</div></header>
+<main class="wrap" id="yleiskuva">
+<div id="demoNotice" hidden><span>Esimerkkisalkku · Kuvitteelliset tiedot</span><button class="link" id="loadTop">Tuo oma salkku</button></div>
+<div class="grid">
+<section class="hero" aria-label="Arvokehitys">
+<div class="mesh" aria-hidden="true"></div>
+<div class="heroHead">
+<div class="row"><h1 id="totalLabel">Salkun arvo</h1><div class="seg" id="mode"><button data-mode="total" aria-pressed="true">Arvo</button><button data-mode="return" aria-pressed="false">Tuotto</button></div></div>
+<div id="total" class="total"></div><div class="day" id="day"></div>
+</div>
+<div id="plot" role="slider" aria-label="Arvokehitys, selaa päivämääriä nuolinäppäimillä" tabindex="0"><div id="drawing"></div><div id="cursor" hidden></div><div id="tip" hidden></div></div>
+<div class="heroFoot"><div class="ranges" id="ranges"></div><div id="period"></div></div>
+</section>
+<section class="paper allocation">
+<div class="row"><h2>Jakauma</h2><label class="picker"><span id="typeLabel"></span><i data-i="down"></i><select id="type" aria-label="Jakauman ryhmittely"><option value="assets">Omistukset</option><option value="accounts">Tilit</option><option value="banks">Pankit</option><option value="currency">Noteerausvaluutta</option></select></label></div>
+<div id="ringArea"><div id="ring"></div><div id="ringLabel"></div></div>
+<div id="legend"></div>
+</section>
+<section class="paper heat">
+<div class="row"><h2>Omistuskartta</h2><div class="scale"><span>Lasku</span><b></b><span>Nousu</span></div></div>
+<div id="map"></div>
+<div class="meta">Koko kuvaa painoa salkussa ja väri päivän arvonmuutosta euroissa laskettuna.</div>
+</section>
+<section class="paper banks"><div class="row"><h2>Pankit</h2><button class="info" aria-label="Tietoa laskennasta" title="Tietoa laskennasta" id="showCalc"><i data-i="info"></i></button></div>
+<div id="banks"></div>
+<div class="sumrow"><span>Nettosiirrot alusta</span><b id="flow"></b></div>
+<div class="sumrow"><span>Tuotto alusta</span><b id="gain"></b></div>
+</section>
+</div>
+<section class="paper list" id="omistukset"><div class="row tablehead"><h2>Omistukset <span id="count"></span></h2>
+<label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="Hae omistusta" aria-label="Hae omistusta" maxlength="80"></label></div>
+<div class="scroll"><table id="assets"><thead><tr></tr></thead><tbody></tbody></table></div>
+<div id="empty" hidden>Ei osumia. Kokeile nimeä tai kaupankäyntitunnusta.</div>
+</section>
+<section class="paper list" id="historia"><div class="row tablehead"><h2>Historia</h2><button id="export" class="small"><i data-i="download"></i>Lataa CSV</button></div>
+<div class="scroll"><table id="history"><thead><tr><th>Päivä</th><th>OP</th><th>Nordnet</th><th>Nettosiirrot</th><th>Salkun arvo</th><th>Muutos</th><th>Tuotto</th></tr></thead><tbody></tbody></table></div>
+<button id="more" class="more" hidden>Näytä lisää</button>
+</section>
+<footer><span id="note"></span><button id="footerCalc" class="link">Laskentaperusteet</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading"></h2><button id="close" class="iconbtn" aria-label="Sulje"><i data-i="close"></i></button></div><div id="contents"></div></dialog>
+<div id="message" role="status" hidden></div>
+<script>/*INPUT*/</script>
+<script>/*ADAPTER*/</script>
+<script>/*APP*/</script>
+</body></html>
